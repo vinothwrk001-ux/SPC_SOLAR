@@ -30,6 +30,127 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { generateQuotationPdf, uploadQuotationPdfToServer } from '../../utils/quotationPdfGenerator';
 
+// Exact verified quotation data extracted from On grid/*.pdf & Offgrid/*.pdf
+const ON_GRID_DATA = {
+  1: { panelQty: 2, panelMake: 'EASTMAN/EMMVEE ADDO/VIKRAM SOLAR KIRLOSKAR/LUMINOUS', inverterCapacity: 1, inverterPhase: 'SINGLE PHASE', inverterMake: 'ADDO POLYCAB/EASTMAN', pricePerKw: 102000, subsidy: 30000, stateSubsidy: 5000, gst: 0, adv: 100, sec: 0, third: 0 },
+  2: { panelQty: 4, panelMake: 'EMMVEE/EASTMAN ADDO/VIKRAM SOLAR KIRLOSKAR/LUMINOUS', inverterCapacity: 3, inverterPhase: 'SINGLE PHASE', inverterMake: 'ADDO POLYCAB/EASTMAN', pricePerKw: 90000, subsidy: 60000, stateSubsidy: 10000, gst: 0, adv: 100, sec: 0, third: 0 },
+  3: { panelQty: 6, panelMake: 'ADDO/EMMVEE EASTMAN/VIKRAM SOLAR UTL/KIRLOSKAR LUMINOUS', inverterCapacity: 3, inverterPhase: 'SINGLE PHASE', inverterMake: 'ADDO EASTMAN/POLYCAB', pricePerKw: 76000, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  4: { panelQty: 7, panelMake: 'EMMVEE/ADDO/EASTMAN/ VIKRAM SOLAR KIRLOSKAR/LUMINOUS/UTL', inverterCapacity: 5, inverterPhase: 'SINGLE PHASE', inverterMake: 'EASTMAN/ADDO', pricePerKw: 68750, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  5: { panelQty: 9, panelMake: 'ADDO/EASTMAN/ KIRLOSKAR/PANASONIC/ LUMINOUS/UTL', inverterCapacity: 5, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/POLYCAB', pricePerKw: 66900, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  6: { panelQty: 11, panelMake: 'ADDO/EASTMAN/KIRLOSKAR/ EMMVEE VIKRAM SOLAR/LUMINOUS/UTL', inverterCapacity: 7, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/ADDO POLYCAB', pricePerKw: 65916.67, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  7: { panelQty: 13, panelMake: 'EASTMAN/ADDO EMMVEE/WAAREE/ LUMINOUS/KIRLOSKAR', inverterCapacity: 7, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/ADDO', pricePerKw: 64857.14, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  8: { panelQty: 15, panelMake: 'EASTMAN/ADDO EMMVEE/LUMINOUS/ KIRLOSHKAR/UTL', inverterCapacity: 8, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/ADDO/POLYCAB', pricePerKw: 64275, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  9: { panelQty: 16, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 10, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/ADDO', pricePerKw: 62544.44, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  10: { panelQty: 18, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 10, inverterPhase: 'THREE PHASE', inverterMake: 'EASTMAN/ADDO', pricePerKw: 62000, subsidy: 78000, stateSubsidy: 22000, gst: 0, adv: 80, sec: 20, third: 0 },
+  15: { panelQty: 27, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 15, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB/EASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  20: { panelQty: 36, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 20, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  25: { panelQty: 46, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 25, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  30: { panelQty: 55, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 30, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 54000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  35: { panelQty: 64, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 40, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  40: { panelQty: 73, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 40, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  50: { panelQty: 91, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 50, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  60: { panelQty: 109, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 60, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  70: { panelQty: 127, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 70, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  80: { panelQty: 146, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 80, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  90: { panelQty: 164, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 90, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  100: { panelQty: 182, panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR', inverterCapacity: 100, inverterPhase: 'THREE PHASE', inverterMake: 'POLYCAB EASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 }
+};
+
+const OFF_GRID_DATA = {
+  1: { panelQty: 2, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 1, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 90000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 100, sec: 0, third: 0 },
+  2: { panelQty: 4, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 3, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  3: { panelQty: 5, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 3, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  4: { panelQty: 7, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 5, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  5: { panelQty: 9, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 5, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  6: { panelQty: 10, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 6, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  7: { panelQty: 12, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 7, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  8: { panelQty: 14, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 8, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  9: { panelQty: 16, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 9, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  10: { panelQty: 17, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 10, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 80000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  15: { panelQty: 26, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR KIRLOASKAR', inverterCapacity: 15, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 77000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  20: { panelQty: 35, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 20, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 77000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  30: { panelQty: 52, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 30, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 70000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  40: { panelQty: 69, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 40, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 70000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  45: { panelQty: 78, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 50, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 70000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
+  50: { panelQty: 86, panelMake: 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR', inverterCapacity: 50, inverterPhase: 'SINGLE PHASE', inverterMake: 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY', pricePerKw: 70000, subsidy: 0, stateSubsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 }
+};
+
+function getStandardSubsidy(kwNum, systemType) {
+  if (systemType !== 'ON GRID' || !kwNum || kwNum <= 0 || kwNum > 10) {
+    return { central: 0, state: 0, eligible: false };
+  }
+  const preset = ON_GRID_DATA[kwNum];
+  if (preset) {
+    return { central: preset.subsidy, state: preset.stateSubsidy, eligible: true };
+  }
+  if (kwNum <= 1) return { central: 30000, state: 5000, eligible: true };
+  if (kwNum <= 2) return { central: 60000, state: 10000, eligible: true };
+  return { central: 78000, state: 22000, eligible: true };
+}
+
+function getQuotationDefaults(kwSize, systemType) {
+  const kwNum = Number(kwSize);
+  const isOnGrid = systemType === 'ON GRID';
+  const isOffGrid = systemType === 'OFF GRID';
+  const panelWatts = isOffGrid ? 580 : 550;
+
+  const preset = isOnGrid ? ON_GRID_DATA[kwNum] : (isOffGrid ? OFF_GRID_DATA[kwNum] : null);
+  const formulaPanelQty = Math.max(1, Math.round((kwNum * 1000) / panelWatts));
+  const panelQty = preset ? preset.panelQty : formulaPanelQty;
+  const inverterCapacity = preset ? preset.inverterCapacity : kwNum;
+  const inverterPhase = preset?.inverterPhase || (isOffGrid ? 'SINGLE PHASE' : (kwNum <= 4 ? 'SINGLE PHASE' : 'THREE PHASE'));
+
+  let defaultPricePerKw = 55000;
+  if (isOnGrid) {
+    if (kwNum <= 10) defaultPricePerKw = 62000;
+    else if (kwNum <= 25) defaultPricePerKw = 55000;
+    else if (kwNum <= 34) defaultPricePerKw = 54000;
+    else if (kwNum <= 50) defaultPricePerKw = 53000;
+    else defaultPricePerKw = 48000;
+  } else {
+    if (kwNum <= 1) defaultPricePerKw = 90000;
+    else if (kwNum <= 10) defaultPricePerKw = 80000;
+    else if (kwNum <= 25) defaultPricePerKw = 77000;
+    else defaultPricePerKw = 70000;
+  }
+  const pricePerKw = preset ? preset.pricePerKw : defaultPricePerKw;
+
+  const { central, state, eligible } = getStandardSubsidy(kwNum, systemType);
+  const gstPercent = preset ? preset.gst : (isOnGrid && kwNum <= 10 ? 0 : 5);
+
+  const advPercent = preset ? preset.adv : (kwNum <= 1 ? 100 : (isOnGrid && kwNum <= 10 ? 80 : 10));
+  const secPercent = preset ? preset.sec : (kwNum <= 1 ? 0 : (isOnGrid && kwNum <= 10 ? 20 : 70));
+  const thirdPercent = preset ? preset.third : (isOnGrid && kwNum <= 10 ? 0 : 20);
+
+  const panelMake = preset ? preset.panelMake : (
+    isOnGrid
+      ? 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/ KIRLOSHKAR'
+      : 'ADDO/EASTMAN EMMVEE/UTL VIKRAM SOLAR WAAREE KIRLOASKAR'
+  );
+
+  const inverterMake = preset ? preset.inverterMake : (
+    isOnGrid
+      ? (kwNum <= 10 ? 'EASTMAN/ADDO' : 'POLYCAB EASTMAN/ADDO')
+      : 'SPC SOLAR LITHIYAM BATTERY/ NEXION ENERGY'
+  );
+
+  return {
+    panelQty,
+    panelMake,
+    inverterCapacity,
+    inverterPhase,
+    inverterMake,
+    pricePerKw,
+    gstPercent,
+    defaultCentralSubsidy: central,
+    defaultStateSubsidy: state,
+    subsidyEligible: eligible,
+    advPercent,
+    secPercent,
+    thirdPercent,
+  };
+}
+
 const AdminQuotationMaker = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -40,8 +161,11 @@ const AdminQuotationMaker = () => {
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [whatsAppModalOpen, setWhatsAppModalOpen] = useState(false);
   const [lastPdfInfo, setLastPdfInfo] = useState(null);
+  const [subsidyUserOverride, setSubsidyUserOverride] = useState(null); // null | 'on' | 'off'
 
   const initialRefNo = `QSP${Math.floor(1000 + Math.random() * 9000)}`;
+  const initialKwSize = Number(searchParams.get('kw')) || 5;
+  const initialDefaults = getQuotationDefaults(initialKwSize, 'ON GRID');
 
   const [formData, setFormData] = useState({
     refNo: initialRefNo,
@@ -52,19 +176,21 @@ const AdminQuotationMaker = () => {
     toAddressLine2: searchParams.get('city') 
       ? `${searchParams.get('city')}${searchParams.get('state') ? ', ' + searchParams.get('state') : ''}` 
       : 'COIMBATORE, TAMIL NADU',
-    kwSize: Number(searchParams.get('kw')) || 100,
+    kwSize: initialKwSize,
     systemType: 'ON GRID',
-    panelQty: 182,
-    panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/KIRLOSHKAR',
-    inverterCapacity: 100,
-    inverterMake: 'TATA/EASTMAN/ADDO',
-    pricePerKw: 48000,
-    gstPercent: 5,
-    isSubsidyEnabled: (Number(searchParams.get('kw')) || 100) <= 10,
-    subsidyAmount: 0,
-    advPercent: 10,
-    secPercent: 70,
-    thirdPercent: 20,
+    panelQty: initialDefaults.panelQty,
+    panelMake: initialDefaults.panelMake,
+    inverterCapacity: initialDefaults.inverterCapacity,
+    inverterPhase: initialDefaults.inverterPhase,
+    inverterMake: initialDefaults.inverterMake,
+    pricePerKw: initialDefaults.pricePerKw,
+    gstPercent: initialDefaults.gstPercent,
+    isSubsidyEnabled: initialDefaults.subsidyEligible,
+    subsidyAmount: initialDefaults.subsidyEligible ? initialDefaults.defaultCentralSubsidy : 0,
+    stateSubsidyAmount: initialDefaults.subsidyEligible ? initialDefaults.defaultStateSubsidy : 0,
+    advPercent: initialDefaults.advPercent,
+    secPercent: initialDefaults.secPercent,
+    thirdPercent: initialDefaults.thirdPercent,
 
     // Banker Section controls & details
     showBankDetails: true,
@@ -116,53 +242,6 @@ const AdminQuotationMaker = () => {
     }
   }, []);
 
-  const ON_GRID_DATA = {
-    1: { panelQty: 2, panelMake: 'EASTMAN/EMMVEE\nADDO/VIKRAM SOLAR\nKIRLOSKAR/LUMINOUS', inverterCapacity: 1, inverterMake: 'ADDO\nTATA/EASTMAN', pricePerKw: 102000, subsidy: 30000, gst: 0, adv: 100, sec: 0, third: 0 },
-    2: { panelQty: 4, panelMake: 'EMMVEE/EASTMAN\nADDO/VIKRAM SOLAR\nKIRLOSKAR/LUMINOUS', inverterCapacity: 3, inverterMake: 'ADDO\nTATA/EASTMAN', pricePerKw: 90000, subsidy: 60000, gst: 0, adv: 80, sec: 20, third: 0 },
-    3: { panelQty: 6, panelMake: 'ADDO/EMMVEE\nEASTMAN/VIKRAM SOLAR\nUTL/KIRLOSKAR\nLUMINOUS', inverterCapacity: 3, inverterMake: 'ADDO\nEASTMAN/TATA', pricePerKw: 76000, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    4: { panelQty: 7, panelMake: 'EMMVEE/ADDO/EASTMAN/\nVIKRAM SOLAR\nKIRLOSKAR/LUMINOUS/UTL', inverterCapacity: 5, inverterMake: 'EASTMAN/ADDO', pricePerKw: 68750, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    5: { panelQty: 9, panelMake: 'ADDO/EASTMAN/\nKIRLOSKAR/PANASONIC/\nLUMINOUS/UTL', inverterCapacity: 5, inverterMake: 'EASTMAN/TATA', pricePerKw: 66900, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    6: { panelQty: 11, panelMake: 'ADDO/EASTMAN/KIRLOSKAR/\nEMMVEE\nVIKRAM SOLAR/LUMINOUS/UTL', inverterCapacity: 7, inverterMake: 'EASTMAN/ADDO\nTATA', pricePerKw: 65916.67, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    7: { panelQty: 13, panelMake: 'EASTMAN/ADDO\nEMMVEE/WAAREE/\nLUMINOUS/KIRLOSKAR', inverterCapacity: 7, inverterMake: 'EASTMAN/ADDO', pricePerKw: 64857.14, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    8: { panelQty: 15, panelMake: 'EASTMAN/ADDO\nEMMVEE/LUMINOUS/\nKIRLOSHKAR/UTL', inverterCapacity: 8, inverterMake: 'EASTMAN/ADDO', pricePerKw: 64275, subsidy: 78000, gst: 0, adv: 20, sec: 70, third: 10 },
-    9: { panelQty: 16, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 10, inverterMake: 'EASTMAN/ADDO', pricePerKw: 62544.44, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    10: { panelQty: 18, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 10, inverterMake: 'EASTMAN/ADDO', pricePerKw: 62000, subsidy: 78000, gst: 0, adv: 80, sec: 20, third: 0 },
-    11: { panelQty: 20, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 11, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    12: { panelQty: 22, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 12, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    13: { panelQty: 24, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 13, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    14: { panelQty: 25, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 14, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    15: { panelQty: 27, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE\nLUMINOUS/\nKIRLOSHKAR', inverterCapacity: 15, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    20: { panelQty: 36, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 20, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    25: { panelQty: 46, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 25, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 55000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    30: { panelQty: 55, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 30, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 54000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    35: { panelQty: 64, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 40, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    40: { panelQty: 73, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 40, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    50: { panelQty: 91, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 50, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 53000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    60: { panelQty: 109, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 60, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    70: { panelQty: 127, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 70, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    80: { panelQty: 146, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 80, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    90: { panelQty: 164, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 90, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    100: { panelQty: 182, panelMake: 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR', inverterCapacity: 100, inverterMake: 'TATA\nEASTMAN/ADDO', pricePerKw: 48000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 }
-  };
-
-  const OFF_GRID_DATA = {
-    1: { panelQty: 2, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 1, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 90000, subsidy: 0, gst: 5, adv: 100, sec: 0, third: 0 },
-    2: { panelQty: 4, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 3, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    3: { panelQty: 5, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 3, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    4: { panelQty: 7, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 5, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    5: { panelQty: 9, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 5, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    6: { panelQty: 10, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 6, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    7: { panelQty: 12, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 7, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    8: { panelQty: 14, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 8, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    9: { panelQty: 16, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 9, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    10: { panelQty: 17, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 10, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    11: { panelQty: 19, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 11, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    12: { panelQty: 21, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 12, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    13: { panelQty: 22, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 13, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    14: { panelQty: 24, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 14, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 },
-    15: { panelQty: 26, panelMake: 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR', inverterCapacity: 15, inverterMake: 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY', pricePerKw: 80000, subsidy: 0, gst: 5, adv: 10, sec: 70, third: 20 }
-  };
-
   useEffect(() => {
     const fetchLeads = async () => {
       try {
@@ -176,104 +255,60 @@ const AdminQuotationMaker = () => {
     fetchLeads();
   }, []);
 
+  const applyDefaultsForConfig = (kwSizeVal, systemTypeVal, overrideMode = subsidyUserOverride) => {
+    const kwNum = Number(kwSizeVal);
+    if (!kwNum || kwNum <= 0) return;
+
+    const defaults = getQuotationDefaults(kwNum, systemTypeVal);
+
+    if (!defaults.subsidyEligible) {
+      if (overrideMode !== null) setSubsidyUserOverride(null);
+      setFormData(prev => ({
+        ...prev,
+        kwSize: kwSizeVal,
+        systemType: systemTypeVal,
+        panelQty: defaults.panelQty,
+        panelMake: defaults.panelMake,
+        inverterCapacity: defaults.inverterCapacity,
+        inverterPhase: defaults.inverterPhase,
+        inverterMake: defaults.inverterMake,
+        pricePerKw: defaults.pricePerKw,
+        gstPercent: defaults.gstPercent,
+        isSubsidyEnabled: false,
+        subsidyAmount: 0,
+        stateSubsidyAmount: 0,
+        advPercent: defaults.advPercent,
+        secPercent: defaults.secPercent,
+        thirdPercent: defaults.thirdPercent,
+      }));
+      return;
+    }
+
+    const shouldEnableSubsidy = overrideMode !== 'off';
+    setFormData(prev => ({
+      ...prev,
+      kwSize: kwSizeVal,
+      systemType: systemTypeVal,
+      panelQty: defaults.panelQty,
+      panelMake: defaults.panelMake,
+      inverterCapacity: defaults.inverterCapacity,
+      inverterPhase: defaults.inverterPhase,
+      inverterMake: defaults.inverterMake,
+      pricePerKw: defaults.pricePerKw,
+      gstPercent: defaults.gstPercent,
+      isSubsidyEnabled: shouldEnableSubsidy,
+      subsidyAmount: shouldEnableSubsidy ? defaults.defaultCentralSubsidy : 0,
+      stateSubsidyAmount: shouldEnableSubsidy ? defaults.defaultStateSubsidy : 0,
+      advPercent: defaults.advPercent,
+      secPercent: defaults.secPercent,
+      thirdPercent: defaults.thirdPercent,
+    }));
+  };
+
   useEffect(() => {
     const kwNum = Number(formData.kwSize);
     if (!kwNum || kwNum <= 0) return;
-
-    const isOnGrid = formData.systemType === 'ON GRID';
-    const isOffGrid = formData.systemType === 'OFF GRID';
-    const panelWatts = isOffGrid ? 580 : 550;
-
-    const preset = isOnGrid ? ON_GRID_DATA[kwNum] : (isOffGrid ? OFF_GRID_DATA[kwNum] : null);
-
-    // Solar Engineering Formula for Panel Qty: Math.round((KW * 1000) / panelWatts)
-    const formulaPanelQty = Math.max(1, Math.round((kwNum * 1000) / panelWatts));
-    const panelQty = preset ? preset.panelQty : formulaPanelQty;
-
-    // Inverter Capacity: preset or defaults to kwNum
-    const inverterCapacity = preset ? preset.inverterCapacity : kwNum;
-
-    // Price Per KW:
-    // If preset exists, use preset price; otherwise fallback based on standard commercial / residential slabs:
-    let defaultPricePerKw = 55000;
-    if (isOnGrid) {
-      if (kwNum <= 10) defaultPricePerKw = 65000;
-      else if (kwNum <= 25) defaultPricePerKw = 55000;
-      else if (kwNum <= 50) defaultPricePerKw = 53000;
-      else defaultPricePerKw = 48000;
-    } else {
-      defaultPricePerKw = kwNum <= 1 ? 90000 : 80000;
-    }
-    const pricePerKw = preset ? preset.pricePerKw : defaultPricePerKw;
-
-    // Govt Subsidy:
-    // Only ON GRID Residential (1 to 10 kW) gets PM Surya Ghar subsidy
-    // >10 kW is Commercial (0 subsidy). OFF GRID has 0 subsidy.
-    let defaultSubsidy = 0;
-    if (isOnGrid) {
-      if (kwNum === 1) defaultSubsidy = 30000;
-      else if (kwNum === 2) defaultSubsidy = 60000;
-      else if (kwNum >= 3 && kwNum <= 10) defaultSubsidy = 78000;
-      else defaultSubsidy = 0;
-    }
-    const presetSubsidy = preset ? preset.subsidy : defaultSubsidy;
-
-    // GST Percent:
-    // Residential ON GRID <= 10 kW has 0% GST (inclusive in package)
-    // Commercial ON GRID (>10 kW) has 5% GST
-    // OFF GRID has 5% GST
-    let defaultGst = 5;
-    if (isOnGrid && kwNum <= 10) {
-      defaultGst = 0;
-    }
-    const gstPercent = preset ? preset.gst : defaultGst;
-
-    // Payment Milestones:
-    // For small residential (<= 10 kW): 80% Adv, 20% Second, 0% Third (or 100% for 1kW)
-    // For commercial / custom (> 10 kW): 10% Adv, 70% Second, 20% Third
-    let defaultAdv = kwNum <= 1 ? 100 : (kwNum <= 10 ? 80 : 10);
-    let defaultSec = kwNum <= 1 ? 0 : (kwNum <= 10 ? 20 : 70);
-    let defaultThird = kwNum <= 10 ? 0 : 20;
-
-    const advPercent = preset ? preset.adv : defaultAdv;
-    const secPercent = preset ? preset.sec : defaultSec;
-    const thirdPercent = preset ? preset.third : defaultThird;
-
-    // Panel Make & Inverter Make defaults
-    const defaultPanelMake = isOnGrid
-      ? 'EASTMAN/ADDO\nWAAREE/EMMVEE/LUMINOUS/\nKIRLOSHKAR'
-      : 'ADDO/EASTMAN\nEMMVEE/UTL\nVIKRAM SOLAR\nWAAREE\nKIRLOASKAR';
-
-    const defaultInverterMake = isOnGrid
-      ? (kwNum <= 10 ? 'EASTMAN/ADDO\nTATA' : 'TATA\nEASTMAN/ADDO')
-      : 'SPC SOLAR\nLITHIYAM\nBATTERY/\nNEXION ENERGY';
-
-    const panelMake = preset ? preset.panelMake : defaultPanelMake;
-    const inverterMake = preset ? preset.inverterMake : defaultInverterMake;
-
-    setFormData(prev => {
-      // Respect user's explicit subsidy toggle if set, otherwise default to enabled for residential <= 10 kW ON GRID
-      const shouldEnable = prev.isSubsidyEnabled !== undefined
-        ? prev.isSubsidyEnabled
-        : (isOnGrid && kwNum <= 10);
-
-      const subsidyAmount = shouldEnable ? presetSubsidy : 0;
-
-      return {
-        ...prev,
-        panelQty,
-        panelMake,
-        inverterCapacity,
-        inverterMake,
-        pricePerKw,
-        gstPercent,
-        isSubsidyEnabled: shouldEnable,
-        subsidyAmount,
-        advPercent,
-        secPercent,
-        thirdPercent,
-      };
-    });
+    applyDefaultsForConfig(formData.kwSize, formData.systemType, subsidyUserOverride);
   }, [formData.kwSize, formData.systemType]);
 
   const handleLeadSelect = (leadId) => {
@@ -339,6 +374,13 @@ const AdminQuotationMaker = () => {
     }
   };
 
+  const handlePresetKwSelect = (e) => {
+    const selectedKw = Number(e.target.value);
+    if (!selectedKw) return;
+    setSubsidyUserOverride(null);
+    applyDefaultsForConfig(selectedKw, formData.systemType, null);
+  };
+
   const toggleBankDetails = () => {
     const nextState = !formData.showBankDetails;
     setFormData(prev => ({ ...prev, showBankDetails: nextState }));
@@ -354,30 +396,31 @@ const AdminQuotationMaker = () => {
   };
 
   const toggleSubsidy = () => {
+    const nextState = !formData.isSubsidyEnabled;
+    setSubsidyUserOverride(nextState ? 'on' : 'off');
     setFormData(prev => {
-      const nextState = !prev.isSubsidyEnabled;
-      let newSubsidy = prev.subsidyAmount;
-      if (nextState) {
-        // Turning ON: if subsidy was 0 or empty, restore standard subsidy
-        if (!newSubsidy || Number(newSubsidy) === 0) {
-          const kwNum = Number(prev.kwSize) || 0;
-          if (prev.systemType === 'ON GRID') {
-            if (kwNum === 1) newSubsidy = 30000;
-            else if (kwNum === 2) newSubsidy = 60000;
-            else if (kwNum >= 3 && kwNum <= 10) newSubsidy = 78000;
-            else newSubsidy = 78000;
-          } else {
-            newSubsidy = 78000;
-          }
-        }
+      if (!nextState) {
+        return {
+          ...prev,
+          isSubsidyEnabled: false,
+          subsidyAmount: 0,
+          stateSubsidyAmount: 0,
+        };
       }
+      const kwNum = Number(prev.kwSize) || 0;
+      const std = getStandardSubsidy(kwNum, prev.systemType);
+      const centralVal = Number(prev.subsidyAmount) > 0 ? prev.subsidyAmount : (std.central || 78000);
+      const stateVal = prev.systemType === 'ON GRID'
+        ? (Number(prev.stateSubsidyAmount) > 0 ? prev.stateSubsidyAmount : std.state)
+        : (Number(prev.stateSubsidyAmount) || 0);
       return {
         ...prev,
-        isSubsidyEnabled: nextState,
-        subsidyAmount: nextState ? (newSubsidy || 78000) : 0,
+        isSubsidyEnabled: true,
+        subsidyAmount: centralVal,
+        stateSubsidyAmount: stateVal,
       };
     });
-    toast.success(!formData.isSubsidyEnabled ? 'Govt Subsidy Applied (Enabled)' : 'Govt Subsidy Disabled (Removed from Calculation)');
+    toast.success(nextState ? 'Govt Subsidy Applied (Enabled)' : 'Govt Subsidy Disabled (Removed from Calculation)');
   };
 
   const handleQrUpload = (e) => {
@@ -409,6 +452,8 @@ const AdminQuotationMaker = () => {
 
   const handleResetOffline = () => {
     setSelectedLeadId('');
+    setSubsidyUserOverride(null);
+    const resetDefaults = getQuotationDefaults(5, 'ON GRID');
     setFormData(prev => ({
       ...prev,
       refNo: `QSP${Math.floor(1000 + Math.random() * 9000)}`,
@@ -419,17 +464,19 @@ const AdminQuotationMaker = () => {
       toAddressLine2: 'COIMBATORE, TAMIL NADU',
       kwSize: 5,
       systemType: 'ON GRID',
-      panelQty: 9,
-      panelMake: 'EASTMAN/ADDO WAAREE/EMMVEE/LUMINOUS/KIRLOSHKAR',
-      inverterCapacity: 5,
-      inverterMake: 'EASTMAN/TATA',
-      pricePerKw: 66900,
-      gstPercent: 0,
-      isSubsidyEnabled: true,
-      subsidyAmount: 78000,
-      advPercent: 80,
-      secPercent: 20,
-      thirdPercent: 0,
+      panelQty: resetDefaults.panelQty,
+      panelMake: resetDefaults.panelMake,
+      inverterCapacity: resetDefaults.inverterCapacity,
+      inverterPhase: resetDefaults.inverterPhase,
+      inverterMake: resetDefaults.inverterMake,
+      pricePerKw: resetDefaults.pricePerKw,
+      gstPercent: resetDefaults.gstPercent,
+      isSubsidyEnabled: resetDefaults.subsidyEligible,
+      subsidyAmount: resetDefaults.defaultCentralSubsidy,
+      stateSubsidyAmount: resetDefaults.defaultStateSubsidy,
+      advPercent: resetDefaults.advPercent,
+      secPercent: resetDefaults.secPercent,
+      thirdPercent: resetDefaults.thirdPercent,
     }));
     toast.success('Ready for Offline Client Quotation');
   };
@@ -437,7 +484,9 @@ const AdminQuotationMaker = () => {
   const kw = Number(formData.kwSize) || 0;
   const price = Number(formData.pricePerKw) || 0;
   const total = Math.round(kw * price);
-  const subsidy = formData.isSubsidyEnabled ? (Number(formData.subsidyAmount) || 0) : 0;
+  const centralSubsidy = formData.isSubsidyEnabled ? (Number(formData.subsidyAmount) || 0) : 0;
+  const stateSubsidy = formData.isSubsidyEnabled ? (Number(formData.stateSubsidyAmount) || 0) : 0;
+  const subsidy = centralSubsidy + stateSubsidy;
   const gst = Math.round(total * ((Number(formData.gstPercent) || 0) / 100));
   const grandTotal = total - subsidy + gst;
 
@@ -464,7 +513,7 @@ const AdminQuotationMaker = () => {
         centralSubsidy: subsidy,
         netCost: grandTotal,
         status: 'Sent',
-        adminNotes: `Quotation Ref: ${formData.refNo} generated via Admin Quotation Maker. Advance: Rs. ${term1}, Second: Rs. ${term2}, Final: Rs. ${term3}.`,
+        adminNotes: `Quotation Ref: ${formData.refNo} generated via Admin Quotation Maker. Central Subsidy: Rs. ${centralSubsidy}, State Subsidy: Rs. ${stateSubsidy}. Advance: Rs. ${term1}, Second: Rs. ${term2}, Final: Rs. ${term3}.`,
       };
 
       await api.post('/quotations', payload);
@@ -738,7 +787,37 @@ const AdminQuotationMaker = () => {
         <Input label="Address Line 1" name="toAddressLine1" value={formData.toAddressLine1} onChange={handleChange} />
         <Input label="Address Line 2 (City, State)" name="toAddressLine2" value={formData.toAddressLine2} onChange={handleChange} />
         
-        <Input label="System KW Size" name="kwSize" type="number" value={formData.kwSize} onChange={handleChange} />
+        <div className="flex flex-col w-full mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="font-sans font-semibold text-xs uppercase tracking-wider text-gray-700">
+              System KW Size
+            </label>
+            <select
+              value={
+                (formData.systemType === 'OFF GRID' ? OFF_GRID_DATA : ON_GRID_DATA)[Number(formData.kwSize)]
+                  ? Number(formData.kwSize)
+                  : ''
+              }
+              onChange={handlePresetKwSelect}
+              className="text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-md px-2 py-0.5 outline-none focus:border-red-500 cursor-pointer"
+              title="Quick-select exact KW capacity from official rate card"
+            >
+              <option value="">Quick KW...</option>
+              {Object.keys(formData.systemType === 'OFF GRID' ? OFF_GRID_DATA : ON_GRID_DATA).map((k) => (
+                <option key={k} value={k}>
+                  {k} KW
+                </option>
+              ))}
+            </select>
+          </div>
+          <input
+            type="number"
+            name="kwSize"
+            value={formData.kwSize}
+            onChange={handleChange}
+            className="w-full px-4 py-3 text-base sm:text-sm font-body outline-none transition-all duration-250 rounded-btn bg-white text-black border border-gray-light hover:border-gray-400 focus:border-black"
+          />
+        </div>
         
         <div className="flex flex-col w-full mb-4">
           <label className="mb-1.5 font-sans font-semibold text-xs uppercase tracking-wider text-gray-700">
@@ -759,11 +838,11 @@ const AdminQuotationMaker = () => {
 
         <Input label="Price Per KW (Rs)" name="pricePerKw" type="number" value={formData.pricePerKw} onChange={handleChange} />
         
-        {/* Govt Subsidy Amount with Enable / Disable Toggle Button */}
+        {/* Central Govt Subsidy Amount with Enable / Disable Toggle Button */}
         <div className="flex flex-col w-full mb-4">
           <div className="flex items-center justify-between mb-1.5">
             <label className="font-sans font-semibold text-xs uppercase tracking-wider text-gray-700">
-              Govt Subsidy (Rs)
+              Central Subsidy (Rs)
             </label>
             <button
               type="button"
@@ -784,6 +863,35 @@ const AdminQuotationMaker = () => {
               type="number"
               name="subsidyAmount"
               value={formData.isSubsidyEnabled ? formData.subsidyAmount : 0}
+              onChange={handleChange}
+              disabled={!formData.isSubsidyEnabled}
+              placeholder="0"
+              className={`w-full px-4 py-3 text-sm font-sans outline-none transition-all duration-200 rounded-md border ${
+                formData.isSubsidyEnabled
+                  ? 'bg-white text-black border-gray-200 hover:border-gray-400 focus:border-black'
+                  : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+              }`}
+            />
+            {!formData.isSubsidyEnabled && (
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-gray-500 uppercase tracking-wider pointer-events-none bg-gray-200 px-2 py-0.5 rounded">
+                Subsidy OFF
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* State Govt Subsidy Amount */}
+        <div className="flex flex-col w-full mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="font-sans font-semibold text-xs uppercase tracking-wider text-gray-700">
+              State Subsidy (Rs)
+            </label>
+          </div>
+          <div className="relative">
+            <input
+              type="number"
+              name="stateSubsidyAmount"
+              value={formData.isSubsidyEnabled ? formData.stateSubsidyAmount : 0}
               onChange={handleChange}
               disabled={!formData.isSubsidyEnabled}
               placeholder="0"
@@ -1192,7 +1300,7 @@ const AdminQuotationMaker = () => {
                         <td className="py-1 px-3 border-r border-gray-200 text-left leading-snug text-gray-900">
                           {formData.systemType === 'OFF GRID'
                             ? `MNRE APPROVED - ${formData.inverterCapacity} KW OFFGRID INVERTER WITH LITHIYAM IRON BATTERY SINGLE PHASE 8 + 2 Years Replacement warranty`
-                            : `MNRE APPROVED ON GRID - ${formData.inverterCapacity} KVA THREE PHASE Inverter 10 Years Warranty WITH DONGLE`}
+                            : `MNRE APPROVED ON GRID - ${formData.inverterCapacity} KVA ${formData.inverterPhase || (Number(formData.kwSize) <= 4 ? 'SINGLE PHASE' : 'THREE PHASE')} Inverter 10 Years Warranty WITH DONGLE`}
                         </td>
                         <td className="py-1 px-2 border-r border-gray-200 font-bold text-black">1 NO</td>
                         <td className="py-1 px-3 border-r border-gray-200 font-semibold text-black leading-snug">{formData.inverterMake}</td>
@@ -1253,10 +1361,16 @@ const AdminQuotationMaker = () => {
                         <td className="py-1 px-3 border-r border-gray-300 text-right uppercase tracking-wider text-[9.5px]" colSpan="4">TOTAL SYSTEM COST</td>
                         <td className="py-1 px-3 text-right font-bold text-black text-[10.5px] whitespace-nowrap">₹ {formatINR(total)}</td>
                       </tr>
-                      {subsidy > 0 && (
+                      {centralSubsidy > 0 && (
                         <tr className="bg-emerald-50 text-emerald-800 font-bold border-b border-gray-300">
-                          <td className="py-0.5 px-3 border-r border-gray-300 text-right uppercase tracking-wider text-[9.5px] text-emerald-700" colSpan="4">CENTRAL GOVT. SUBSIDY</td>
-                          <td className="py-0.5 px-3 text-right text-emerald-700 font-bold text-[10.5px] whitespace-nowrap">- ₹ {formatINR(subsidy)}</td>
+                          <td className="py-0.5 px-3 border-r border-gray-300 text-right uppercase tracking-wider text-[9.5px] text-emerald-700" colSpan="4">CENTRAL GOVT. SUBSIDY AMOUNT</td>
+                          <td className="py-0.5 px-3 text-right text-emerald-700 font-bold text-[10.5px] whitespace-nowrap">- ₹ {formatINR(centralSubsidy)}</td>
+                        </tr>
+                      )}
+                      {stateSubsidy > 0 && (
+                        <tr className="bg-emerald-50 text-emerald-800 font-bold border-b border-gray-300">
+                          <td className="py-0.5 px-3 border-r border-gray-300 text-right uppercase tracking-wider text-[9.5px] text-emerald-700" colSpan="4">STATE GOVT. SUBSIDY AMOUNT</td>
+                          <td className="py-0.5 px-3 text-right text-emerald-700 font-bold text-[10.5px] whitespace-nowrap">- ₹ {formatINR(stateSubsidy)}</td>
                         </tr>
                       )}
                       {gst > 0 && (
